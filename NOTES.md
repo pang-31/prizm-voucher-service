@@ -117,3 +117,5 @@ I actually didn't reject any suggestion on the main task that needs to be done. 
 Setting up the project and github: It's been a long time since i do this. At my current workplace, the project is fixed for almost more than a year, so its been awhile to set up all the thing.
 Waiting for the AI to response: Its convenient to use ai to help to analyze all the requirements and changing the program but still have to review it step by step to make sure it is on the right track. But this time the step given by ai is following the requirements itself so i didn't reject much of it.
 Getting familiar with the code and logic: Even with the assistance from ai, will still need to check on the program flow. This definitely require some time to understand the flow. 
+Export AI Conversation Log: First time exporting the log, never know it will hit the "Opus 5.5's safeguards flagged this message. This sometimes happens with safe, normal conversations. Learn more.
+Category: reasoning_extraction" error. After sevral try, and finally when i change to other model, the conversation can finally be exported

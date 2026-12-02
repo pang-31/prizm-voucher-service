@@ -10,4 +10,8 @@ public interface RedemptionRepository extends JpaRepository<Redemption, Long> {
     List<Redemption> findByVoucherId(Long voucherId);
 
     List<Redemption> findByCampaignId(Long campaignId);
+
+    // Counts every redemption, including ones whose voucher was later voided:
+    // voiding does not give the user their redemption back.
+    long countByCampaignIdAndUserId(Long campaignId, String userId);
 }

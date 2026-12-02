@@ -116,3 +116,4 @@ I actually didn't reject any suggestion on the main task that needs to be done. 
 **What took you longest?**
 Setting up the project and github: It's been a long time since i do this. At my current workplace, the project is fixed for almost more than a year, so its been awhile to set up all the thing.
 Waiting for the AI to response: Its convenient to use ai to help to analyze all the requirements and changing the program but still have to review it step by step to make sure it is on the right track. But this time the step given by ai is following the requirements itself so i didn't reject much of it.
+Getting familiar with the code and logic: Even with the assistance from ai, will still need to check on the program flow. This definitely require some time to understand the flow. 

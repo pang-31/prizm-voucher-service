@@ -4,6 +4,7 @@ import com.prizm.campaign.dto.RedeemResponse;
 import com.prizm.campaign.repository.CampaignRepository;
 import com.prizm.campaign.repository.VoucherRepository;
 import com.prizm.campaign.service.AuditClient;
+import com.prizm.campaign.service.CampaignStatsService;
 import com.prizm.campaign.service.VoucherService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +39,7 @@ class RedemptionLimitTest {
     private AuditClient auditClient;
 
     @Autowired private VoucherService voucherService;
+    @Autowired private CampaignStatsService campaignStatsService;
     @Autowired private VoucherRepository voucherRepository;
     @Autowired private CampaignRepository campaignRepository;
     @Autowired private JdbcTemplate jdbc;
@@ -133,6 +135,23 @@ class RedemptionLimitTest {
 
         assertEquals("Redemption limit reached: each user may redeem at most 3 vouchers in this campaign",
                 fourth.getMessage());
+    }
+
+    @Test
+    void blankUserIdIsRejectedRatherThanSharingOneLimit() {
+        RedeemResponse res = voucherService.redeem("RAYA-0001", "  ");
+
+        assertEquals("FAILED", res.getResult());
+        assertEquals("userId is required", res.getMessage());
+        assertEquals("ACTIVE", voucherRepository.findByCode("RAYA-0001").getStatus());
+    }
+
+    @Test
+    void campaignStatsShowTheLimit() {
+        setLimit(2L, 5);
+
+        assertEquals(2, campaignStatsService.getStats(1L).getMaxRedemptionsPerUser());
+        assertEquals(5, campaignStatsService.getStats(2L).getMaxRedemptionsPerUser());
     }
 
     private void setLimit(long campaignId, int limit) {

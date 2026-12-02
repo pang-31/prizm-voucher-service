@@ -36,6 +36,12 @@ public class VoucherService {
     private TransactionTemplate transactionTemplate;
 
     public RedeemResponse redeem(String code, String userId) {
+        // The limit is tracked per userId, so a blank one would put every
+        // anonymous caller into one shared bucket.
+        if (userId == null || userId.isBlank()) {
+            return RedeemResponse.fail("userId is required");
+        }
+
         Outcome outcome = transactionTemplate.execute(tx -> redeemInTransaction(code, userId));
 
         // Audit only after the transaction has committed, so the row locks taken in

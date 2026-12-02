@@ -108,13 +108,11 @@ mocks `AuditClient`. 14 new tests (limit behaviour + concurrency), 17 total, all
 ## Reflections
 
 **What did you get wrong first, and how did you notice?**
-
-_TODO (my own words)_
+Before prompting the ai, i've read throught the code and data, i was not sure on what a "VOID" voucher means. After letting the ai to analyze the code and explain all the thing and his plan on the changes, then i only know what a VOID voucher is and what the program is missing on handling on this VOID voucher. But this is definitely need BA side to let me know on what the handling should be for this kind of voucher. For now, i'll count it as redeemed voucher too.
 
 **Which AI suggestion did you reject, and why?**
-
-_TODO (my own words)_
+I actually didn't reject any suggestion on the main task that needs to be done. After reviewing the steps that he will make, the suggestion is meeting the requirements. 
 
 **What took you longest?**
-
-_TODO (my own words)_
+Setting up the project and github: It's been a long time since i do this. At my current workplace, the project is fixed for almost more than a year, so its been awhile to set up all the thing.
+Waiting for the AI to response: Its convenient to use ai to help to analyze all the requirements and changing the program but still have to review it step by step to make sure it is on the right track. But this time the step given by ai is following the requirements itself so i didn't reject much of it.
